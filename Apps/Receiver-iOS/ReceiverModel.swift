@@ -107,7 +107,8 @@ final class ReceiverModel: ObservableObject {
         #endif
         playback = PlaybackController(playbackEngine: playbackEngine)
         sources = SourcesModel(receiver: receiver)
-        mic = MicrophoneModel(playback: playback, sources: sources, receiver: receiver)
+        mic = MicrophoneModel(
+            playback: playback, sources: sources, receiver: receiver, isSupported: engineKind == .swift)
     }
 
     deinit {
@@ -127,11 +128,8 @@ final class ReceiverModel: ObservableObject {
             phase = .running
             sources.start()
             startStatsLoop()
-            // The Rust session has no mic path: the phone mic needs the
-            // Swift receiver's sender flows.
-            if engineKind == .swift {
-                mic.restoreAtLaunch()
-            }
+            // A no-op with the Rust engine (`mic.isSupported` is false).
+            mic.restoreAtLaunch()
         } catch {
             phase = .failed("Start failed: \(error.localizedDescription)")
         }
