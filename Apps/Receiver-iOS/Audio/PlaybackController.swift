@@ -60,7 +60,6 @@ final class PlaybackController {
         var stream: PlayoutStream?
     }
 
-    private let jitterBuffer: JitterBuffer
     private let output: AudioOutput
     private let logger = Logger(subsystem: "dev.jash90.MacAudioBridge", category: "playback")
     private let observerTokens = ObserverTokens()
@@ -101,9 +100,8 @@ final class PlaybackController {
     /// within the last 2 s.
     private static let recentArrivalWindow: TimeInterval = 2.0
 
-    init(jitterBuffer: JitterBuffer) {
-        self.jitterBuffer = jitterBuffer
-        output = AudioOutput(jitterBuffer: jitterBuffer)
+    init(playbackEngine: any PlaybackEngine) {
+        output = AudioOutput(playbackEngine: playbackEngine)
     }
 
     deinit {
@@ -322,7 +320,7 @@ final class PlaybackController {
     /// One supervision tick: render-rate telemetry and the watchdog.
     private func supervise() {
         let now = elapsedSeconds()
-        let stats = jitterBuffer.stats
+        let stats = output.jitterStats
         let renderCalls = output.renderCallCount
 
         let rateWindow = now - rateWindowStart
