@@ -1,3 +1,5 @@
+> **This repository has moved.** Mac Audio Bridge now lives in [jash90/audio-suite](https://github.com/jash90/audio-suite) under [`apple/mac-audio-bridge`](https://github.com/jash90/audio-suite/tree/main/apple/mac-audio-bridge), with its full history. This repository is archived; the releases below stay available.
+
 # Mac Audio Bridge
 
 A macOS menu bar app that captures system audio and streams it over Wi-Fi to an iOS app,
